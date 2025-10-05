@@ -79,20 +79,20 @@ export default function Home() {
   };
 
   return (
-    <div className="flex min-h-screen w-full items-center justify-center bg-background p-4">
+    <div className="flex min-h-screen w-full flex-col items-center justify-center bg-background p-4 sm:p-6">
       <Card className="w-full max-w-2xl shadow-2xl animate-in fade-in-0 zoom-in-95 duration-500">
         <CardHeader className="text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <Hash className="h-8 w-8" />
+          <div className="mx-auto mb-2 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary sm:h-16 sm:w-16">
+            <Hash className="h-7 w-7 sm:h-8 sm:w-8" />
           </div>
-          <CardTitle className="text-3xl font-headline font-bold tracking-tight">
+          <CardTitle className="text-2xl font-headline font-bold tracking-tight sm:text-3xl">
             Hashify
           </CardTitle>
-          <CardDescription className="text-muted-foreground">
+          <CardDescription className="text-sm text-muted-foreground sm:text-base">
             Instantly generate a SHA-256 hash from your text.
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-6 px-6 pb-6">
+        <CardContent className="space-y-4 px-4 pb-4 sm:space-y-6 sm:px-6 sm:pb-6">
           <div className="grid w-full gap-2">
             <Label htmlFor="text-input" className="text-sm font-medium">
               Your Text
@@ -122,7 +122,7 @@ export default function Home() {
             )}
           </Button>
           {(isGenerating || hash) && (
-            <div className="space-y-2 pt-4 animate-in fade-in-0 duration-500">
+            <div className="space-y-2 pt-2 sm:pt-4 animate-in fade-in-0 duration-500">
               <Label htmlFor="hash-output" className="text-sm font-medium">
                 Generated SHA-256 Hash
               </Label>
@@ -131,7 +131,7 @@ export default function Home() {
                   <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
                 </div>
               ) : (
-                <div className="relative group">
+                <div className="relative">
                   <pre
                     id="hash-output"
                     className="w-full break-all rounded-md border bg-muted/30 p-3 pr-12 font-mono text-sm"
@@ -142,7 +142,7 @@ export default function Home() {
                     variant="ghost"
                     size="icon"
                     onClick={handleCopyToClipboard}
-                    className="absolute right-2 top-1/2 h-8 w-8 -translate-y-1/2 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100"
+                    className="absolute right-2 top-1/2 h-8 w-8 -translate-y-1/2 text-muted-foreground"
                     aria-label="Copy hash"
                   >
                     {isCopied ? (
