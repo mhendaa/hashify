@@ -168,6 +168,9 @@ export default function Home() {
           )}
         </CardContent>
       </Card>
+      <footer className="mt-8 text-center text-sm text-muted-foreground">
+        Made by Henda, powered by Firebase Studio
+      </footer>
     </div>
   );
 }
