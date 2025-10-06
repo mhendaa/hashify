@@ -14,6 +14,8 @@ import { Copy, Check, Hash, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Label } from "@/components/ui/label";
 
+const SAMPLE_TEXT = "The quick brown fox jumps over the lazy dog.";
+
 export default function Home() {
   const [input, setInput] = useState<string>("");
   const [hash, setHash] = useState<string>("");
@@ -77,6 +79,10 @@ export default function Home() {
       }
     );
   };
+  
+  const handleUseSampleText = () => {
+    setInput(SAMPLE_TEXT);
+  }
 
   return (
     <div className="flex min-h-screen w-full flex-col items-center justify-center bg-background p-4 sm:p-6">
@@ -94,9 +100,14 @@ export default function Home() {
         </CardHeader>
         <CardContent className="space-y-4 px-4 pb-4 sm:space-y-6 sm:px-6 sm:pb-6">
           <div className="grid w-full gap-2">
-            <Label htmlFor="text-input" className="text-sm font-medium">
-              Your Text
-            </Label>
+            <div className="flex justify-between items-center">
+              <Label htmlFor="text-input" className="text-sm font-medium">
+                Your Text
+              </Label>
+              <Button variant="link" size="sm" className="px-1" onClick={handleUseSampleText}>
+                Use sample text
+              </Button>
+            </div>
             <Textarea
               id="text-input"
               placeholder="Type or paste your text here..."
